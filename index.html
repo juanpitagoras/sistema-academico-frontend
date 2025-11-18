@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Sistema Académico</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Sistema Académico</h1>
+
+  <section>
+    <h2>Estudiantes</h2>
+    <form id="formEstudiante">
+      <input type="text" id="nombre" placeholder="Nombre" required>
+      <input type="text" id="documento" placeholder="Documento" required>
+      <input type="email" id="correo" placeholder="Correo">
+      <input type="number" id="semestre" placeholder="Semestre" value="1" min="1">
+      <button type="submit">Agregar Estudiante</button>
+    </form>
+    <table id="tablaEstudiantes">
+      <thead>
+        <tr>
+          <th></th>
+          <th>Nombre</th>
+          <th></th>
+          <th>Documento</th>
+          <th></th>
+          <th>Correo</th>
+          <th></th>
+          <th>Semestre</th>
+          <th></th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Cursos</h2>
+    <form id="formCurso">
+      <input type="text" id="nombreCurso" placeholder="Nombre" required>
+      <input type="text" id="codigoCurso" placeholder="Código" required>
+      <input type="number" id="creditosCurso" placeholder="Créditos" required min="1">
+      <button type="submit">Agregar Curso</button>
+    </form>
+    <table id="tablaCursos">
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Código</th>
+          <th>Créditos</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <h3>Inscribir Estudiante en Curso</h3>
+<form id="formInscripcion">
+  <select id="selectCurso" required></select>
+  <select id="selectEstudiante" required></select>
+  <button type="submit">Inscribir</button>
+</form>
+
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
