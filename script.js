@@ -244,3 +244,33 @@ function mostrarFormularioNotas(estudianteId, nombre, cursoId) {
     }
   });
 }
+// --- FUNCIONES PARA CREAR CURSOS ---
+
+formCurso.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    // Obtener los valores de los campos del formulario de cursos
+    const nombre = document.getElementById("nombreCurso").value;
+    const codigo = document.getElementById("codigoCurso").value;
+    const creditos = document.getElementById("creditosCurso").value;
+
+    try {
+        await fetch(`${BASE_URL}/cursos`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            // ¡CRUCIAL! Asegurarse de que 'creditos' se envíe como un número (integer)
+            body: JSON.stringify({ 
+                nombre, 
+                codigo, 
+                creditos: parseInt(creditos) 
+            })
+        });
+
+        // Limpiar formulario y actualizar tablas
+        formCurso.reset();
+        cargarCursos();
+        cargarSelects();
+    } catch (error) {
+        console.error("Error al crear curso:", error);
+        alert("No se pudo conectar al servidor para crear el curso.");
+    }
+});
